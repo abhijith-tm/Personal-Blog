@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personal Blog</title>
+</head>
+<body>
+    <h1>New Article</h1>
+    <form action="create_article">
+        <label for="articlename">Article Name:</label>
+        <input type="text" id="articlename" name="articlename">
+        <br>
+        <br>
+         <label for="articledate">Publishing Date:</label>
+        <input type="text" id="articledate" name="articledate">
+        <br>
+        <br>
+        <textarea
+            id="articlecontent"
+            name="content"
+            rows="10"
+            cols="50"
+            placeholder="Content"
+        ></textarea>
+        <br>
+        <br>
+        <button type="submit">Submit</button>
+    </form>
+</body>
+</html>
