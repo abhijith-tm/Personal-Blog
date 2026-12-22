@@ -7,6 +7,14 @@
 </head>
 <body>
     <h1>Personal Blog</h1>
-    <p>hello {{ person }}</p>
+    
+    {% for article in articles %}
+
+        
+        <h3>
+            <a href="/article/{{ article['id'] }}">{{ article["title"]}}</a>
+            <p style="display: inline; padding-left: 20px;">{{ article["date"]}}</p>
+        </h3>
+    {% endfor %}
 </body>
 </html>

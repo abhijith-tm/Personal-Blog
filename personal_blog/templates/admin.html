@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personal Blog</title>
+    <style>
+        .articlebox{
+            display: flex;
+            gap: 6px;
+        }
+        .header{
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>Personal Blog</h1> 
+        <button data-url="{{url_for('new_article')}}" onclick="window.location.href=this.dataset.url;">+ add</button>
+    </div>
+    
+    {% for article in articles %}
+
+        <div class="articlebox">
+            <h3>
+                <a href="/article/{{ article['id'] }}">{{ article["title"]}}</a>
+            </h3>
+            <button onclick="window.location.href='{{ url_for('edit_page', article_id = article['id']) }}';" style="color: grey;">Edit</button>
+            <button style="color: grey;">Delete</button>
+
+        </div>
+    {% endfor %}
+</body>
+</html>

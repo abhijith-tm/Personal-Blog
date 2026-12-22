@@ -7,13 +7,13 @@
 </head>
 <body>
     <h1>New Article</h1>
-    <form action="create_article">
+    <form action="{{ url_for('new_article') }}", method="POST">
         <label for="articlename">Article Name:</label>
-        <input type="text" id="articlename" name="articlename">
+        <input type="text" id="articlename" name="title" required>
         <br>
         <br>
          <label for="articledate">Publishing Date:</label>
-        <input type="text" id="articledate" name="articledate">
+        <input type="datetime-local" id="articledate" name="date" required>
         <br>
         <br>
         <textarea
@@ -22,6 +22,7 @@
             rows="10"
             cols="50"
             placeholder="Content"
+
         ></textarea>
         <br>
         <br>
