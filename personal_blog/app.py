@@ -1,11 +1,15 @@
-from flask import Flask
+from flask import Flask,Response
 from flask import render_template
-from flask import request
+from flask import request,session
 from controller.home_controller import render_home
 from controller.publish_controller import publish
 from controller.find_article_controller import find_article
-from controller.admin_controller import list_articles,edit_article,show_edit_page
+from controller.admin_controller import list_articles,edit_article,show_edit_page,delete,login
+
+
 app = Flask(__name__)
+#for session to work
+app.secret_key = "SUPER_SECRET_KEY"
 @app.route("/home")
 def  home():
     return render_home()
@@ -27,7 +31,13 @@ def  show_article(article_id):
 
 @app.route("/admin")
 def  admin_page():
-    return list_articles()
+    if "username" in session:
+        return list_articles()
+    else :
+        return Response(
+    "<script>alert('Not logged in');</script>",
+    content_type="text/html" # was not showing pop us without this
+)
 
 
 @app.route("/edit/<int:article_id>",methods = ['GET','POST'])
@@ -41,6 +51,16 @@ def  edit_page(article_id):
         return edit_article(article_id,title,date,content)
 
 
-# @app.route("/article")
-# def  edit_article():
-#     return render_template("edit.html")
+@app.route("/delete<int:article_id>")
+def  delete_article(article_id):
+    return delete(article_id=article_id)
+
+@app.route("/login",methods=['GET','POST'])
+def login_page():
+    username = request.form.get("username")
+    password = request.form.get("password")
+
+    if request.method == 'GET':
+        return render_template("login.html")
+    else:
+        return login(username,password)

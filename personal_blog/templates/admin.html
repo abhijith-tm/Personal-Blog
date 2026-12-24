@@ -29,7 +29,7 @@
                 <a href="/article/{{ article['id'] }}">{{ article["title"]}}</a>
             </h3>
             <button onclick="window.location.href='{{ url_for('edit_page', article_id = article['id']) }}';" style="color: grey;">Edit</button>
-            <button style="color: grey;">Delete</button>
+            <button  onclick="window.location.href='{{ url_for('delete_article', article_id = article['id']) }}';"style="color: grey;">Delete</button>
 
         </div>
     {% endfor %}
